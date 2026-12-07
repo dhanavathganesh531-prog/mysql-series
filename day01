@@ -1,0 +1,343 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> -- day 01
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| adv12              |
+| base               |
+| cse                |
+| cseb               |
+| databasename       |
+| day01              |
+| day1               |
+| day_01             |
+| dtabasename        |
+| ganeshdb           |
+| ganii              |
+| information_schema |
+| join3              |
+| mysql              |
+| performance_schema |
+| rajii              |
+| sanju              |
+| sinchan            |
+| studentd           |
+| studentdb          |
+| sys                |
+| varshith           |
+| web                |
++--------------------+
+23 rows in set (0.00 sec)
+
+mysql> use day1;
+Database changed
+mysql> show tables;
+Empty set (0.00 sec)
+
+mysql> -- what is sql
+mysql> -- comments for using the sql
+mysql> -- single line comment
+mysql> -- multiple line comment
+mysql> /*
+   /*> Employee salary analysis
+   /*> This query displays employees
+   /*> earning more than 50000
+   /*> */
+mysql> /*
+   /*> what is sql
+   /*> sql is the structured query language
+   /*> */
+mysql> create table student(roll int,name varchar(20),age int,city varchar(20));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| roll  | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| age   | int         | YES  |     | NULL    |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into student values(1,'Gani',20,'hyd');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(2,'sure',21,'kmm');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(3,'rame',22,'kdd');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(4,'raju',19,'mlg');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(5,'mamu',21,'dvk');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from student;
++------+------+------+------+
+| roll | name | age  | city |
++------+------+------+------+
+|    1 | Gani |   20 | hyd  |
+|    2 | sure |   21 | kmm  |
+|    3 | rame |   22 | kdd  |
+|    4 | raju |   19 | mlg  |
+|    5 | mamu |   21 | dvk  |
++------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student add column dept varchar(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| roll  | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| age   | int         | YES  |     | NULL    |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
+| dept  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student;
++------+------+------+------+------+
+| roll | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | NULL |
+|    2 | sure |   21 | kmm  | NULL |
+|    3 | rame |   22 | kdd  | NULL |
+|    4 | raju |   19 | mlg  | NULL |
+|    5 | mamu |   21 | dvk  | NULL |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student rename column roll to sid;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from student;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | NULL |
+|    2 | sure |   21 | kmm  | NULL |
+|    3 | rame |   22 | kdd  | NULL |
+|    4 | raju |   19 | mlg  | NULL |
+|    5 | mamu |   21 | dvk  | NULL |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| sid   | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| age   | int         | YES  |     | NULL    |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
+| dept  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student add column branch char(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> selectt *from student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'selectt *from student' at line 1
+mysql> select *from student;
++------+------+------+------+------+--------+
+| sid  | name | age  | city | dept | branch |
++------+------+------+------+------+--------+
+|    1 | Gani |   20 | hyd  | NULL | NULL   |
+|    2 | sure |   21 | kmm  | NULL | NULL   |
+|    3 | rame |   22 | kdd  | NULL | NULL   |
+|    4 | raju |   19 | mlg  | NULL | NULL   |
+|    5 | mamu |   21 | dvk  | NULL | NULL   |
++------+------+------+------+------+--------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student drop column branch;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from student;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | NULL |
+|    2 | sure |   21 | kmm  | NULL |
+|    3 | rame |   22 | kdd  | NULL |
+|    4 | raju |   19 | mlg  | NULL |
+|    5 | mamu |   21 | dvk  | NULL |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| sid   | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| age   | int         | YES  |     | NULL    |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
+| dept  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student modify column name varchar(30);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| sid   | int         | YES  |     | NULL    |       |
+| name  | varchar(30) | YES  |     | NULL    |       |
+| age   | int         | YES  |     | NULL    |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
+| dept  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> selct *from student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'selct *from student' at line 1
+mysql> select *from student;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | NULL |
+|    2 | sure |   21 | kmm  | NULL |
+|    3 | rame |   22 | kdd  | NULL |
+|    4 | raju |   19 | mlg  | NULL |
+|    5 | mamu |   21 | dvk  | NULL |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> rename table student into s1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'into s1' at line 1
+mysql> rename table student to s1;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> select *from student;
+ERROR 1146 (42S02): Table 'day1.student' doesn't exist
+mysql> select *from s1;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | NULL |
+|    2 | sure |   21 | kmm  | NULL |
+|    3 | rame |   22 | kdd  | NULL |
+|    4 | raju |   19 | mlg  | NULL |
+|    5 | mamu |   21 | dvk  | NULL |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> update table s1 set dep='cse';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table s1 set dep='cse'' at line 1
+mysql> update s1 set dep='cse';
+ERROR 1054 (42S22): Unknown column 'dep' in 'field list'
+mysql> update s1 set dept='cse';
+Query OK, 5 rows affected (0.01 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql> select *from s1;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | cse  |
+|    2 | sure |   21 | kmm  | cse  |
+|    3 | rame |   22 | kdd  | cse  |
+|    4 | raju |   19 | mlg  | cse  |
+|    5 | mamu |   21 | dvk  | cse  |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> update s1 set dept='cse' where sid=2;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> select *from s1;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | cse  |
+|    2 | sure |   21 | kmm  | cse  |
+|    3 | rame |   22 | kdd  | cse  |
+|    4 | raju |   19 | mlg  | cse  |
+|    5 | mamu |   21 | dvk  | cse  |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> update s1 set dept='eee' where sid=2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from s1;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | cse  |
+|    2 | sure |   21 | kmm  | eee  |
+|    3 | rame |   22 | kdd  | cse  |
+|    4 | raju |   19 | mlg  | cse  |
+|    5 | mamu |   21 | dvk  | cse  |
++------+------+------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> delete from s1 where sid=4;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from s1;
++------+------+------+------+------+
+| sid  | name | age  | city | dept |
++------+------+------+------+------+
+|    1 | Gani |   20 | hyd  | cse  |
+|    2 | sure |   21 | kmm  | eee  |
+|    3 | rame |   22 | kdd  | cse  |
+|    5 | mamu |   21 | dvk  | cse  |
++------+------+------+------+------+
+4 rows in set (0.00 sec)
+
+mysql> select name from s1;
++------+
+| name |
++------+
+| Gani |
+| sure |
+| rame |
+| mamu |
++------+
+4 rows in set (0.00 sec)
+
+mysql> select name,age from s1;
++------+------+
+| name | age  |
++------+------+
+| Gani |   20 |
+| sure |   21 |
+| rame |   22 |
+| mamu |   21 |
++------+------+
+4 rows in set (0.00 sec)
+
+mysql>
